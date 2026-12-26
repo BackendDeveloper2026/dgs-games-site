@@ -33,6 +33,7 @@
         <a href="#studio">Studio</a>
         <a href="#approach">Approach</a>
         <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
         <div class="dynamic-nav" id="dynamic-nav"></div>
         <a class="nav-cta" href="#studio">Discover DGS <span aria-hidden="true">↗</span></a>
       </nav>
@@ -159,6 +160,48 @@
           <span class="stamp-center">DGS</span>
           <span class="stamp-bottom">GAME STUDIO · ITALY</span>
         </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-pad" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-intro">
+          <div class="section-label"><span>05</span> GET IN TOUCH</div>
+          <h2 id="contact-title">Have an idea?<br><span>Let's talk.</span></h2>
+          <p>Questions, collaborations or just want to say hello? Send a message. It goes straight to the DGS Games studio inbox.</p>
+          <a class="contact-email" href="mailto:studio@dgsgames.it">studio@dgsgames.it <span aria-hidden="true">↗</span></a>
+        </div>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/xnpvlbnw" method="POST">
+          <input type="hidden" name="_subject" value="New message from DGS Games website">
+          <div class="form-trap" aria-hidden="true">
+            <label for="contact-website">Leave this field empty</label>
+            <input id="contact-website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="John Doe" maxlength="100" required>
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email address</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+          </div>
+          <div class="form-field">
+            <label for="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" type="text" placeholder="What would you like to discuss?" maxlength="150" required>
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Tell us about it..." minlength="10" maxlength="5000" required></textarea>
+          </div>
+          <div class="form-submit-row">
+            <button class="button button-primary contact-submit" type="submit">
+              <span class="submit-label">Send message</span>
+              <span class="submit-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="form-privacy">Your details will be used only to respond to your enquiry.</p>
+          </div>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 

@@ -292,6 +292,7 @@ function setupReveal() {
 
 async function init() {
   setupMenu();
+  setupContactForm();
   const [site, projects, news, pages] = await Promise.all([
     loadJson(CONTENT_PATHS.site, fallbackSite),
     loadJson(CONTENT_PATHS.projects, []),
@@ -320,3 +321,44 @@ async function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+
+function setupContactForm() {
+  const form=document.getElementById('contact-form');
+  const status=document.getElementById('contact-status');
+  const submit=form?.querySelector('button[type="submit"]');
+  const label=form?.querySelector('.submit-label');
+  if(!form||!status||!submit||!label) return;
+
+  form.addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    if(!form.reportValidity()) return;
+    status.textContent='';
+    status.className='form-status';
+    submit.disabled=true;
+    label.textContent='Sending...';
+    try {
+      const response=await fetch(form.action,{
+        method:'POST',
+        body:new FormData(form),
+        headers:{Accept:'application/json'}
+      });
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok) {
+        const detail=Array.isArray(result.errors)
+          ? result.errors.map(error=>error.message).filter(Boolean).join(' ')
+          : '';
+        throw new Error(detail||'We could not send your message. Please try again or email us directly.');
+      }
+      form.reset();
+      status.textContent='Thank you! Your message has been sent. We will get back to you soon.';
+      status.classList.add('is-success');
+    } catch(error) {
+      status.textContent=error.message||'A network error occurred. Please try again or email studio@dgsgames.it.';
+      status.classList.add('is-error');
+    } finally {
+      submit.disabled=false;
+      label.textContent='Send message';
+    }
+  });
+}
