@@ -198,6 +198,75 @@ function renderDynamicNavigation(pages) {
   nav.innerHTML = visible.map((page) => `<a href="?page=${encodeURIComponent(page.slug)}">${escapeHtml(page.nav_label || page.title || 'Page')}</a>`).join('');
 }
 
+function renderProjectSections(sections = []) {
+  if (!Array.isArray(sections)) return '';
+
+  return sections.map((section) => {
+    if (!section || typeof section !== 'object') return '';
+    const heading = section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : '';
+
+    if (section.type === 'text') {
+      return `<section class="game-section game-text-section">${heading}<div class="dynamic-body">${paragraphs(section.body || '')}</div></section>`;
+    }
+
+    if (section.type === 'features') {
+      const items = Array.isArray(section.items) ? section.items : [];
+      if (!items.length) return '';
+      return `<section class="game-section game-features-section">${heading}<div class="game-features-grid">${items.map((feature) => `
+        <article class="game-feature"><h3>${escapeHtml(feature.title || '')}</h3><p>${escapeHtml(feature.description || '')}</p></article>
+      `).join('')}</div></section>`;
+    }
+
+    if (section.type === 'gallery') {
+      const images = Array.isArray(section.images) ? section.images.filter((entry) => entry && entry.image) : [];
+      if (!images.length) return '';
+      return `<section class="game-section game-gallery-section">${heading}<div class="game-gallery-grid">${images.map((entry) => {
+        const src = escapeHtml(resolveAsset(entry.image));
+        const alt = escapeHtml(entry.alt || 'Game screenshot');
+        const caption = entry.caption ? `<figcaption>${escapeHtml(entry.caption)}</figcaption>` : '';
+        return `<figure class="game-gallery-item"><img src="${src}" alt="${alt}" loading="lazy">${caption}</figure>`;
+      }).join('')}</div></section>`;
+    }
+
+    if (section.type === 'trailer') {
+      const embedUrl = getVideoEmbedUrl(section.video_url || '');
+      if (!embedUrl) return '';
+      return `<section class="game-section game-trailer-section">${heading}<div class="game-video-frame"><iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(section.heading || 'Game trailer')}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></section>`;
+    }
+
+    if (section.type === 'cta') {
+      const url = safeExternalUrl(section.button_url || '');
+      const button = url && section.button_label ? `<a class="button button-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(section.button_label)} <span aria-hidden="true">↗</span></a>` : '';
+      return `<section class="game-section game-cta-section">${heading}${section.body ? `<p>${escapeHtml(section.body)}</p>` : ''}${button}</section>`;
+    }
+
+    return '';
+  }).join('');
+}
+
+function getVideoEmbedUrl(value) {
+  try {
+    const url = new URL(value);
+    if (!['https:', 'http:'].includes(url.protocol)) return '';
+    const host = url.hostname.replace(/^www\./, '').toLowerCase();
+    if (host === 'youtu.be') {
+      const id = url.pathname.split('/').filter(Boolean)[0];
+      return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : '';
+    }
+    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+      const id = url.searchParams.get('v') || url.pathname.match(/^\/(?:embed|shorts)\/([A-Za-z0-9_-]+)/)?.[1];
+      return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : '';
+    }
+    if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+      const id = url.pathname.split('/').filter(Boolean).pop();
+      return id && /^\d+$/.test(id) ? `https://player.vimeo.com/video/${id}` : '';
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
 function renderDetail({ type, item }) {
   const main = document.querySelector('main');
   const dynamicPage = document.getElementById('dynamic-page');
@@ -218,12 +287,15 @@ function renderDetail({ type, item }) {
   const cover = item.cover ? `<img class="dynamic-cover" src="${escapeHtml(resolveAsset(item.cover))}" alt="${escapeHtml(item.cover_alt || title)}">` : '';
   const storeUrl = safeExternalUrl(item.store_url);
   const storeLink = storeUrl ? `<p><a class="project-link" href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener noreferrer">Visit store <span aria-hidden="true">↗</span></a></p>` : '';
-  dynamicPage.innerHTML = `<div class="container dynamic-page-inner">
+  const projectSections = type === 'project' ? renderProjectSections(item.sections) : '';
+  const legacyBody = item.body || item.description || item.summary || item.excerpt || '';
+  const body = projectSections || `<div class="dynamic-body">${paragraphs(legacyBody)}</div>`;
+  dynamicPage.innerHTML = `<div class="container dynamic-page-inner ${type === 'project' ? 'game-page-inner' : ''}">
     <div class="breadcrumb"><a href="./">DGS Games</a><span>/</span><span>${type === 'post' ? 'News' : type === 'project' ? 'Projects' : 'Pages'}</span></div>
     <h1>${title}</h1>
     <p class="dynamic-meta">${meta}</p>
     ${cover}
-    <div class="dynamic-body">${paragraphs(item.body || item.description || item.summary || item.excerpt || '')}</div>
+    ${body}
     ${storeLink}
     <a class="dynamic-back" href="./"><span aria-hidden="true">←</span> Back to the studio</a>
   </div>`;
