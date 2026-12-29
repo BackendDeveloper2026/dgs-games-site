@@ -1,6 +1,5 @@
 const CONTENT_PATHS = {
   site: 'content/site.json',
-  projects: 'content/projects.json',
   news: 'content/news.json',
   pages: 'content/pages.json'
 };
@@ -365,30 +364,15 @@ function setupReveal() {
 async function init() {
   setupMenu();
   setupContactForm();
-  const [site, projects, news, pages] = await Promise.all([
+  const [site, news, pages] = await Promise.all([
     loadJson(CONTENT_PATHS.site, fallbackSite),
-    loadJson(CONTENT_PATHS.projects, []),
     loadJson(CONTENT_PATHS.news, []),
     loadJson(CONTENT_PATHS.pages, [])
   ]);
 
   applySiteContent(site);
-  renderProjects(projects);
   renderNews(news);
   renderDynamicNavigation(pages);
-
-  const params = new URLSearchParams(window.location.search);
-  if (params.has('project')) {
-    const item = (projects || []).find((entry) => entry.slug === params.get('project') && entry.published === true);
-    item ? renderDetail({ type: 'project', item }) : renderNotFound();
-  } else if (params.has('post')) {
-    const item = (news || []).find((entry) => entry.slug === params.get('post') && entry.published === true);
-    item ? renderDetail({ type: 'post', item }) : renderNotFound();
-  } else if (params.has('page')) {
-    const item = (pages || []).find((entry) => entry.slug === params.get('page') && entry.published === true);
-    item ? renderDetail({ type: 'page', item }) : renderNotFound();
-  }
-
   setupReveal();
 }
 

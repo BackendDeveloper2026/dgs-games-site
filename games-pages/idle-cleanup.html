@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="Idle Cleanup is a fun 2D incremental idle game where you'll build your own cleaning business from the ground up. Coming to Android and iOS in 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Idle Cleanup — DGS Games">
+  <meta property="og:description" content="Build your cleaning empire. Coming in 2027 to Android and iOS.">
+  <meta property="og:image" content="../assets/img/cover-idle-cleanup-provvisoria.png">
+  <title>Idle Cleanup — DGS Games</title>
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="preload" as="image" href="../assets/img/dgs-symbol.webp" type="image/webp">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared DGS Games navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="DGS Games home">
+        <img src="../assets/img/dgs-symbol.webp" alt="" class="brand-mark" width="48" height="48">
+        <span class="brand-wordmark">DGS<span>GAMES</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false"
+        aria-controls="primary-nav" aria-label="Open navigation">
+        <span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="../#studio">Studio</a>
+        <a href="../#approach">Approach</a>
+        <a href="../#projects">Projects</a>
+        <a href="../#contact">Contact</a>
+        <a class="nav-cta" href="../#studio">Discover DGS <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="dynamic-page" aria-labelledby="game-title">
+      <div class="container dynamic-page-inner game-page-inner">
+        <div class="breadcrumb">
+          <a href="../">DGS Games</a>
+          <span>/</span>
+          <a href="../#projects">Projects</a>
+          <span>/</span>
+          <span>Idle Cleanup</span>
+        </div>
+
+        <h1 id="game-title">Idle Cleanup</h1>
+        <p class="dynamic-meta">In development</p>
+
+        <img
+          class="dynamic-cover"
+          src="../assets/img/cover-idle-cleanup-provvisoria.png"
+          alt="Idle Cleanup game cover"
+        >
+
+        <div class="dynamic-body">
+          <p>
+            Idle Cleanup is a fun 2D incremental idle game where you'll build your own cleaning business from the ground up! Clean houses, rooms, and
+            increasingly larger environments, earn money, unlock upgrades, and hire workers to expand your business. Turn a small cleaning service into
+            a thriving cleaning empire, one room at a time!
+          </p>
+
+          <h2>Platforms</h2>
+          <p>Android · iOS</p>
+
+          <h2>Release</h2>
+          <p>Coming in 2027</p>
+        </div>
+
+        <!-- Optional: remove this block if there is no trailer yet -->
+        <!--
+        <section class="game-trailer" aria-labelledby="trailer-title">
+          <h2 id="trailer-title">Trailer</h2>
+          <div class="video-wrapper">
+            <iframe
+              src="[YOUTUBE-EMBED-URL]"
+              title="Idle Cleanup trailer"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </section>
+        -->
+
+        <a class="dynamic-back" href="../#projects">
+          <span aria-hidden="true">←</span> Back to projects
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="../" aria-label="DGS Games home">
+        <img src="../assets/img/dgs-symbol.webp" alt="" class="brand-mark" width="42" height="42">
+        <span class="brand-wordmark">DGS<span>GAMES</span></span>
+      </a>
+      <p class="footer-statement">Independent ideas.<br><span>Original experiences.</span></p>
+    </div>
+  </footer>
+
+  <!-- Navigation toggle: this page is standalone and does not load app.js -->
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const primaryNav = document.querySelector('#primary-nav');
+
+    menuToggle?.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      primaryNav?.classList.toggle('is-open', !isExpanded);
+    });
+  </script>
+</body>
+</html>
