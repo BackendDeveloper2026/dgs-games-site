@@ -334,10 +334,209 @@ button { font: inherit; }
 }
 
 
-/* Manually maintained project pages */
-@media (max-width: 760px) {
-  .project-card { grid-template-columns: 1fr; }
-  .project-cover img { min-height: 0; max-height: 420px; }
-  .game-page-inner > .dynamic-cover,
-  .dynamic-cover { width: min(100%, 560px); }
+
+
+/* =========================================================
+   PROJECTS â€” HORIZONTAL GALLERY
+   ========================================================= */
+
+.projects-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  margin-top: 48px;
+  padding: 0 2px 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  scroll-behavior: smooth;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) transparent;
+}
+
+.projects-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.projects-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.projects-grid::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border-radius: 999px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  flex: 0 0 76%;
+  min-width: 0;
+  min-height: 300px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #101012;
+  scroll-snap-align: start;
+  transition: border-color .22s ease, transform .22s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(237, 48, 56, .55);
+  transform: translateY(-3px);
+}
+
+.project-cover {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 280px;
+  overflow: hidden;
+  background: #171719;
+}
+
+.project-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: contain;
+  object-position: center;
+  padding: 14px;
+}
+
+.project-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 15px;
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.project-copy h3 {
+  margin: 0;
+  color: var(--text, #f5f3f2);
+  font-size: clamp(25px, 3.2vw, 42px);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+
+.project-copy > p {
+  max-width: 48ch;
+  margin: 16px 0 0;
+  color: var(--muted, #a4a0a1);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project-copy .project-platforms {
+  margin-top: 14px;
+  color: var(--muted, #a4a0a1);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  color: var(--text, #f5f3f2);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  color: var(--red);
+}
+
+.project-link span {
+  color: var(--red);
+}
+
+/* Empty state stays full width when there are no projects. */
+.projects-grid > .empty-projects {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .project-card {
+    flex-basis: 86%;
+    min-height: 270px;
+  }
+
+  .project-copy {
+    padding: 26px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .projects-grid {
+    gap: 16px;
+    margin-top: 32px;
+    padding-bottom: 18px;
+  }
+
+  .project-card {
+    flex: 0 0 90%;
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .project-cover {
+    min-height: 0;
+    max-height: 320px;
+  }
+
+  .project-cover img {
+    min-height: 0;
+    max-height: 320px;
+    padding: 10px;
+  }
+
+  .project-copy {
+    padding: 22px;
+  }
+
+  .project-copy h3 {
+    font-size: 29px;
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  .projects-grid {
+    scroll-behavior: auto;
+  }
+
+  .project-card {
+    transition: none;
+  }
 }
