@@ -96,3 +96,21 @@ Il sito crea automaticamente una scheda e una pagina di dettaglio con URL del ti
 ---
 
 **DGS Games** · Independent game studio · Province of Naples, Italy
+
+## 8. Creare pagine gioco con le sezioni visuali
+
+La configurazione di Pages CMS include ora il campo **Page sections** nella scheda di ogni progetto. Da Pages CMS → Projects → apri o crea un progetto → Page sections puoi aggiungere, rimuovere e riordinare i blocchi della pagina.
+
+Blocchi disponibili:
+
+- **Text section** — titolo e testo descrittivo.
+- **Features** — elenco di caratteristiche con titolo e descrizione.
+- **Screenshot gallery** — immagini, descrizioni accessibili e didascalie.
+- **Trailer** — video YouTube o Vimeo incorporato.
+- **Call to action** — testo e pulsante verso una pagina esterna, ad esempio uno store.
+
+Il sito renderizza queste sezioni nel template grafico comune. I campi `body` e `description` precedenti restano supportati: i progetti esistenti continuano quindi a funzionare anche senza il nuovo campo `sections`.
+
+Per pubblicare un progetto, attiva **Show on website** (`published`). Il salvataggio in Pages CMS crea un commit GitHub; il workflow GitHub Pages già presente si occupa della pubblicazione.
+
+Nota: le pagine progetto continuano a usare gli URL esistenti con query string, ad esempio `?project=idle-cleanup`. La generazione di URL puliti e file HTML statici individuali potrà essere una fase successiva.
