@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "title": "Idle Cleanup",
+    "slug": "idle-cleanup",
+    "tagline": "idlecleanup",
+    "summary": "Idle Cleanup game page",
+    "body": "Android and iOS game coming soon in 2027",
+    "status": "in-development",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "cover_alt": "idle-cleanup-cover",
+    "published": true
+  }
+]
